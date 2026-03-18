@@ -1,0 +1,37 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] massiv = { 2, 5, 8, 12, 16, 23, 38, 45, 56 }; 
+        int axtarilan = 23;
+
+        int netice = BinarySearch(massiv, axtarilan);
+
+        if (netice != -1)
+            Console.WriteLine("Element tapıldı. İndeks: " + netice);
+        else
+            Console.WriteLine("Element tapılmadı.");
+    }
+
+    static int BinarySearch(int[] arr, int target)
+    {
+        int sol = 0;
+        int sag = arr.Length - 1;
+
+        while (sol <= sag)
+        {
+            int orta = (sol + sag) / 2;
+
+            if (arr[orta] == target)
+                return orta;
+            else if (arr[orta] < target)
+                sol = orta + 1;
+            else
+                sag = orta - 1;
+        }
+
+        return -1; // tapılmadı
+    }
+}
